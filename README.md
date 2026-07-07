@@ -1,8 +1,8 @@
 # Site Block Time
 
-A Chrome extension (Manifest V3) that blocks sites you choose and redirects
-them to a page of your choice — with a **commitment lock** you can't undo
-early.
+A browser extension (Manifest V3, Chrome 121+ and Firefox 113+) that blocks
+sites you choose and redirects them to a page of your choice — with a
+**commitment lock** you can't undo early.
 
 ## Features
 
@@ -25,9 +25,24 @@ strengthen the commitment.
 
 ## Install (developer mode)
 
-1. Open `chrome://extensions` in Chrome (or any Chromium browser).
+### Chrome / Edge / Chromium (121+)
+
+1. Open `chrome://extensions`.
 2. Enable **Developer mode** (top right).
 3. Click **Load unpacked** and select this folder.
+
+### Firefox (113+)
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on…** and select `manifest.json` in this folder.
+3. **Grant site access** — Firefox does not grant MV3 host permissions
+   automatically, so blocking is inactive until you do. Open the extension's
+   settings page and click **Grant access** in the banner (or enable
+   "Access your data for all websites" under the add-on's Permissions tab).
+
+Temporary add-ons are removed when Firefox restarts. For a permanent install,
+sign the extension via [addons.mozilla.org](https://addons.mozilla.org)
+(self-distribution/unlisted is fine) and install the signed `.xpi`.
 
 ## Use
 
@@ -51,6 +66,9 @@ tab.
 
 This is a commitment aid, not a security boundary. A determined user can
 still uninstall the extension or use another browser/profile. For enforcement
-you can't undo at all, pair it with OS-level parental controls or a managed
-browser policy (`ExtensionInstallForcelist` + `ExtensionSettings`) that
-prevents uninstalling the extension.
+you can't undo at all, pair it with a managed browser policy that
+force-installs the extension so it cannot be removed or disabled:
+`ExtensionInstallForcelist` for Chrome and the equivalent `ExtensionSettings`
+policy for Firefox. Ready-to-use policy templates and step-by-step
+instructions for Chrome, Firefox, Linux, macOS, and Windows are in
+[`policy/`](policy/README.md).

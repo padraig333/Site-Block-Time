@@ -1,6 +1,8 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const els = {
+  permBanner: document.getElementById("perm-banner"),
+  grantPerms: document.getElementById("grant-perms"),
   banner: document.getElementById("lock-banner"),
   addForm: document.getElementById("add-form"),
   siteInput: document.getElementById("site-input"),
@@ -100,6 +102,30 @@ async function refresh() {
   if (res && res.ok) render(res.state);
 }
 
+// Firefox (MV3) does not grant host permissions at install time — without
+// them the redirect rules never match. Chrome grants them at install, so
+// this banner only ever shows on Firefox.
+async function checkHostPermission() {
+  try {
+    const granted = await chrome.permissions.contains({ origins: ["<all_urls>"] });
+    els.permBanner.classList.toggle("hidden", granted);
+  } catch {
+    els.permBanner.classList.add("hidden");
+  }
+}
+
+els.grantPerms.addEventListener("click", async () => {
+  try {
+    const granted = await chrome.permissions.request({ origins: ["<all_urls>"] });
+    if (granted) {
+      els.permBanner.classList.add("hidden");
+      showMessage("Access granted — blocking is now active.");
+    }
+  } catch (err) {
+    showMessage(err.message, true);
+  }
+});
+
 els.addForm.addEventListener("submit", async (e) => {
   e.preventDefault();
   const value = els.siteInput.value.trim();
@@ -144,4 +170,5 @@ els.lockForm.addEventListener("submit", async (e) => {
 });
 
 refresh();
+checkHostPermission();
 setInterval(refresh, 30 * 1000);

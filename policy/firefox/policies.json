@@ -1,0 +1,10 @@
+{
+  "policies": {
+    "ExtensionSettings": {
+      "site-block-time@padraig333.github.io": {
+        "installation_mode": "force_installed",
+        "install_url": "https://example.com/path/to/site_block_time-1.0.0.xpi"
+      }
+    }
+  }
+}

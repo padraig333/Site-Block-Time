@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Site Block Time — Settings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="options">
+  <main>
+    <h1>Site Block Time</h1>
+
+    <section id="lock-banner" class="banner hidden"></section>
+
+    <section>
+      <h2>Blocked sites</h2>
+      <form id="add-form" class="row">
+        <input id="site-input" type="text" placeholder="example.com or a full URL"
+               autocomplete="off" spellcheck="false">
+        <button type="submit">Add</button>
+      </form>
+      <ul id="site-list"></ul>
+      <p class="hint">Subdomains are blocked too (blocking <code>reddit.com</code> also blocks <code>old.reddit.com</code>).</p>
+    </section>
+
+    <section>
+      <h2>Redirect blocked sites to</h2>
+      <form id="redirect-form" class="row">
+        <input id="redirect-input" type="url" placeholder="https://example.com (empty = built-in blocked page)"
+               autocomplete="off" spellcheck="false">
+        <button type="submit">Save</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Commitment lock</h2>
+      <p class="hint">
+        While locked, blocked sites cannot be removed and blocking cannot be turned off.
+        Once set, the lock cannot be reset for at least 24 hours — it can only be extended.
+      </p>
+      <form id="lock-form" class="row">
+        <input id="lock-amount" type="number" min="1" step="1" value="1">
+        <select id="lock-unit">
+          <option value="60000">minutes</option>
+          <option value="3600000" selected>hours</option>
+          <option value="86400000">days</option>
+        </select>
+        <button type="submit" id="lock-button">Lock</button>
+      </form>
+      <p id="lock-status" class="hint"></p>
+    </section>
+
+    <p id="message" class="message hidden"></p>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Site Block Time",
+  "version": "1.0.0",
+  "description": "Block distracting sites with a commitment lock that cannot be undone early.",
+  "permissions": ["declarativeNetRequest", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Site Block Time"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

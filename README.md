@@ -1,6 +1,6 @@
 # Site Block Time
 
-A browser extension (Manifest V3, Chrome 121+ and Firefox 113+) that blocks
+A browser extension (Manifest V3, Chrome 121+ and Firefox 140+) that blocks
 sites you choose and redirects them to a page of your choice — with a
 **commitment lock** you can't undo early.
 
@@ -31,7 +31,7 @@ strengthen the commitment.
 2. Enable **Developer mode** (top right).
 3. Click **Load unpacked** and select this folder.
 
-### Firefox (113+)
+### Firefox (140+, Android 142+)
 
 1. Open `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…** and select `manifest.json` in this folder.
@@ -43,6 +43,17 @@ strengthen the commitment.
 Temporary add-ons are removed when Firefox restarts. For a permanent install,
 sign the extension via [addons.mozilla.org](https://addons.mozilla.org)
 (self-distribution/unlisted is fine) and install the signed `.xpi`.
+
+## Lint & package
+
+```sh
+npx web-ext lint    # AMO linter: 0 errors
+npx web-ext build   # produces web-ext-artifacts/*.zip for submission
+```
+
+The linter reports one expected warning — `background.service_worker` is
+ignored by Firefox. That key is there for Chrome; Firefox uses
+`background.scripts` from the same manifest.
 
 ## Use
 
